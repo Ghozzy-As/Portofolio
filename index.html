@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F0E6" id="theme-meta" />
+  <meta name="description" content="Portofolio belajar Ghozy Aslam — seorang siswa yang terus belajar, bereksperimen, dan berkembang." />
+  <title>Ghozy Aslam — Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Background Blobs -->
+  <div class="ambient-wrap" aria-hidden="true">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">G</span>
+      <span class="brand-text">Ghozy<span class="accent">.</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#about" class="nav-link">Tentang</a>
+      <a href="#skills" class="nav-link">Yang Dipelajari</a>
+      <a href="#projects" class="nav-link">Projek</a>
+      <a href="#contact" class="nav-link">Kontak</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
+        <span class="theme-icon sun" aria-hidden="true">☀</span>
+        <span class="theme-icon moon" aria-hidden="true">☾</span>
+      </button>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow hero-anim" style="--delay: 0.05s">
+          <span class="status-dot"></span>
+          <span>SISWA • MASIH DALAM PROSES BELAJAR</span>
+        </div>
+
+        <h1 class="hero-anim" style="--delay: 0.15s">
+          Halo, saya <br />
+          <span class="gradient-text">Ghozy Aslam.</span>
+        </h1>
+
+        <div class="typed-line hero-anim" style="--delay: 0.25s">
+          Saya sedang <span class="typed-text" id="typedText"></span><span class="cursor" aria-hidden="true">|</span>
+        </div>
+
+        <p class="hero-description hero-anim" style="--delay: 0.35s">
+          Saya hanya seorang siswa yang masih banyak belajar. Saya suka mengeksplorasi teknologi,
+          mencoba membuat sesuatu, dan memahami proses di balik setiap baris kode.
+        </p>
+
+        <div class="hero-actions hero-anim" style="--delay: 0.45s">
+          <a class="button button-primary" href="#projects">
+            <span>Lihat Projek</span>
+            <span class="btn-arrow">↗</span>
+          </a>
+          <a class="button button-ghost" href="#about">
+            <span>Kenali Saya</span>
+          </a>
+        </div>
+
+        <div class="mini-note hero-anim" style="--delay: 0.55s">
+          <span class="spin-slow">✳</span>
+          <span>Tidak harus langsung hebat. Yang penting terus berkembang.</span>
+        </div>
+      </div>
+
+      <div class="hero-art hero-anim" style="--delay: 0.3s" aria-label="Kartu profil interaktif">
+        <div class="orbit orbit-a" aria-hidden="true"></div>
+        <div class="orbit orbit-b" aria-hidden="true"></div>
+
+        <div class="profile-card" id="tiltCard">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-top">
+            <span class="window-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="mono-label">MY SPACE / 001</span>
+          </div>
+
+          <div class="avatar-wrap">
+            <div class="avatar">
+              <img
+                src="foto.jpg"
+                alt="Foto Profil Ghozy Aslam"
+                class="avatar-img"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2228%22 fill=%22%23b68255%22/><circle cx=%2260%22 cy=%2246%22 r=%2220%22 fill=%22%23fffaf3%22/><path d=%22M24 106c4-22 20-32 36-32s32 10 36 32%22 fill=%22%23fffaf3%22/></svg>';"
+              />
+            </div>
+            <div class="avatar-ring" aria-hidden="true"></div>
+          </div>
+
+          <div class="profile-name">Ghozy Aslam</div>
+          <div class="profile-role">Student · Curious Mind</div>
+
+          <div class="code-lines">
+            <span><b>01</b> const passion = "learning";</span>
+            <span><b>02</b> while (curious) { explore(); }</span>
+            <span><b>03</b> <em>// progress over perfection</em></span>
+          </div>
+
+          <div class="card-bottom">
+            <span class="badge-live"><i class="pulse-dot"></i> AVAILABLE TO LEARN</span>
+            <span>✦ 2026</span>
+          </div>
+        </div>
+
+        <div class="floating-tag tag-code">&lt;/&gt; <span>keep building</span></div>
+        <div class="floating-tag tag-idea">✦ <span>stay curious</span></div>
+      </div>
+    </section>
+
+    <!-- Subtle Animated Divider -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML &amp; CSS</span><i>✦</i>
+        <span>JAVASCRIPT</span><i>✦</i>
+        <span>REACT</span><i>✦</i>
+        <span>PYTHON</span><i>✦</i>
+        <span>UI DESIGN</span><i>✦</i>
+        <span>LINUX</span><i>✦</i>
+        <span>COKLAT SUSU EDITION</span><i>✦</i>
+        <span>HTML &amp; CSS</span><i>✦</i>
+        <span>JAVASCRIPT</span><i>✦</i>
+        <span>REACT</span><i>✦</i>
+        <span>PYTHON</span><i>✦</i>
+        <span>UI DESIGN</span><i>✦</i>
+        <span>LINUX</span><i>✦</i>
+        <span>COKLAT SUSU EDITION</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="section-heading reveal">
+        <div>
+          <div class="kicker">01 / SEDIKIT TENTANG SAYA</div>
+          <h2>Masih belajar, <span class="gradient-text">terus mencoba.</span></h2>
+        </div>
+        <p>Portofolio ini bukan tentang menjadi paling ahli. Ini adalah ruang kecil untuk mendokumentasikan proses belajar saya.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card about-main reveal" style="--stagger: 0.05s">
+          <div class="card-icon">✳</div>
+          <h3>Belajar adalah proses</h3>
+          <p>
+            Saya percaya kemampuan tumbuh dari rasa ingin tahu, latihan, dan keberanian untuk mencoba lagi
+            ketika sesuatu belum berhasil. Setiap projek kecil menjadi kesempatan untuk memahami hal baru.
+          </p>
+          <div class="signature">— Ghozy</div>
+        </article>
+
+        <article class="about-card about-side reveal" style="--stagger: 0.15s">
+          <div class="big-number">01<span>→</span></div>
+          <h3>Mulai dari dasar</h3>
+          <p>Memahami konsep satu per satu sebelum melangkah lebih jauh.</p>
+        </article>
+
+        <article class="about-card about-side reveal" style="--stagger: 0.25s">
+          <div class="big-number">02<span>→</span></div>
+          <h3>Berani bereksperimen</h3>
+          <p>Mencoba ide, membuat kesalahan, lalu memperbaikinya.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="section-heading reveal">
+        <div>
+          <div class="kicker">02 / TOOLBOX</div>
+          <h2>Hal yang sedang <span class="gradient-text">saya pelajari.</span></h2>
+        </div>
+        <p>Daftar ini akan terus berubah seiring bertambahnya pengalaman dan latihan.</p>
+      </div>
+
+      <div class="skill-grid" id="skillGrid">
+        <div class="skill-item reveal" style="--stagger: 0.05s">
+          <div class="skill-top">
+            <div class="skill-icon"><i class="devicon-html5-plain" aria-hidden="true"></i></div>
+            <span class="skill-index">01</span>
+          </div>
+          <div class="skill-info">
+            <strong>HTML &amp; CSS</strong>
+            <span>Dasar</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="--level: 78%"></div></div>
+        </div>
+
+        <div class="skill-item reveal" style="--stagger: 0.1s">
+          <div class="skill-top">
+            <div class="skill-icon"><i class="devicon-javascript-plain" aria-hidden="true"></i></div>
+            <span class="skill-index">02</span>
+          </div>
+          <div class="skill-info">
+            <strong>JavaScript</strong>
+            <span>Terus berlatih</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="--level: 65%"></div></div>
+        </div>
+
+        <div class="skill-item reveal" style="--stagger: 0.15s">
+          <div class="skill-top">
+            <div class="skill-icon"><i class="devicon-react-original" aria-hidden="true"></i></div>
+            <span class="skill-index">03</span>
+          </div>
+          <div class="skill-info">
+            <strong>React</strong>
+            <span>Sedang dipelajari</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="--level: 50%"></div></div>
+        </div>
+
+        <div class="skill-item reveal" style="--stagger: 0.2s">
+          <div class="skill-top">
+            <div class="skill-icon"><i class="devicon-python-plain" aria-hidden="true"></i></div>
+            <span class="skill-index">04</span>
+          </div>
+          <div class="skill-info">
+            <strong>Python</strong>
+            <span>Dasar</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="--level: 60%"></div></div>
+        </div>
+
+        <div class="skill-item reveal" style="--stagger: 0.25s">
+          <div class="skill-top">
+            <div class="skill-icon"><i class="devicon-antigravity-plain colored" aria-hidden="true"></i></div>
+            <span class="skill-index">05</span>
+          </div>
+          <div class="skill-info">
+            <strong>UI Design</strong>
+            <span>Eksplorasi</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="--level: 70%"></div></div>
+        </div>
+
+        <div class="skill-item reveal" style="--stagger: 0.3s">
+          <div class="skill-top">
+            <div class="skill-icon"><i class="devicon-linux-plain" aria-hidden="true"></i></div>
+            <span class="skill-index">06</span>
+          </div>
+          <div class="skill-info">
+            <strong>Linux</strong>
+            <span>Hobi</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="--level: 55%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="section-heading reveal">
+        <div>
+          <div class="kicker">03 / RUANG EKSPERIMEN</div>
+          <h2>Projek kecil, <span class="gradient-text">pelajaran besar.</span></h2>
+        </div>
+        <p>Beberapa ide dan latihan untuk mengasah kemampuan. Semuanya masih bisa dikembangkan.</p>
+      </div>
+
+      <div class="project-toolbar reveal">
+        <span class="project-count" id="projectCount">MENAMPILKAN 3 PROJEK</span>
+        <div class="filters" role="group" aria-label="Filter kategori projek">
+          <button class="filter active" data-filter="Semua">Semua</button>
+          <button class="filter" data-filter="Web">Web</button>
+          <button class="filter" data-filter="Python">Python</button>
+        </div>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <!-- Rendered dynamically or enhanced via JS -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="contact-panel reveal">
+        <div class="contact-orb" aria-hidden="true"></div>
+        <div class="kicker">04 / SAY HELLO</div>
+        <h2>Masih banyak yang<br /><span class="gradient-text">ingin saya pelajari.</span></h2>
+        <p>
+          Terima kasih sudah berkunjung. Jika ingin bertukar ide, berdiskusi, atau memberi masukan,
+          saya akan senang mendengarnya.
+        </p>
+        <a class="button button-primary" href="mailto:ghozy.aslam@example.com">
+          <span>Kirim Pesan</span>
+          <span class="btn-arrow">↗</span>
+        </a>
+        <small>Ganti alamat email contoh ini dengan email kamu sebelum dipublikasikan.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="#home">Ghozy Aslam<span>.</span></a>
+    <span>Dibuat dengan rasa ingin tahu &amp; secangkir coklat susu.</span>
+    <a href="#home" class="back-top">Kembali ke atas ↑</a>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Tutup modal">×</button>
+      <div class="modal-icon" id="modalIcon"></div>
+      <div class="kicker" id="modalKicker"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalNote"></p>
+      <div class="modal-tech" id="modalTech"></div>
+      <div class="modal-foot">Setiap percobaan adalah bagian dari proses. ✦</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
