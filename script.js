@@ -29,6 +29,32 @@ const PROJECTS = [
     desc: "Konsep aplikasi sederhana untuk mencatat pemasukan dan pengeluaran.",
     tech: ["JavaScript", "CSS"],
     note: "Melatih pengolahan array, state sederhana, dan penyimpanan data lokal."
+  },
+  {
+    id: 4,
+    category: "Bahasa Inggris",
+    icon: "🎙️",
+    title: "English Speaking Practice 01",
+    desc: "Karya praktik berbicara bahasa Inggris yang bisa langsung diputar di halaman ini.",
+    tech: ["Speaking", "English"],
+    note: "Introduction.",
+    media: {
+      type: "drive",
+      id: "https://drive.google.com/file/d/1rSJLGES0d4M4rdeRuZKGH2kvbJHNtFnO/view?usp=drive_link"
+    }
+  },
+  {
+    id: 5,
+    category: "Bahasa Inggris",
+    icon: "🎬",
+    title: "English Presentation / Storytelling",
+    desc: "Dokumentasi karya video atau audio bahasa Inggris dari Google Drive.",
+    tech: ["Presentation", "English"],
+    note: "Latihan menyusun alur cerita dan mempresentasikannya dengan percaya diri.",
+    media: {
+      type: "drive",
+      id: "https://drive.google.com/file/d/1bwktcVJzv4-AEYiLVa3MFE_RI07qxEYI/view?usp=drive_link"
+    }
   }
 ];
 
@@ -41,6 +67,7 @@ const TYPING_PHRASES = [
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initPreloader();
   initMobileNav();
   initTypingEffect();
   initTiltCard();
@@ -49,6 +76,67 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjects();
   initModal();
 });
+
+/* ---------- 0. PRELOADER WITH LOGO.PNG ---------- */
+function initPreloader() {
+  const preloader = document.getElementById("preloader");
+  const fill = document.getElementById("loaderFill");
+  const percentText = document.getElementById("loaderPercent");
+  if (!preloader) return;
+
+  document.body.classList.add("is-loading");
+
+  let progress = 0;
+  let pageLoaded = document.readyState === "complete";
+
+  window.addEventListener("load", () => {
+    pageLoaded = true;
+  });
+
+  const interval = setInterval(() => {
+    if (!pageLoaded) {
+      progress += Math.max(1, (88 - progress) * 0.12);
+    } else {
+      progress += 6;
+    }
+
+    const displayVal = Math.min(100, Math.round(progress));
+    if (fill) fill.style.width = `${displayVal}%`;
+    if (percentText) percentText.textContent = `${displayVal}%`;
+
+    if (displayVal >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        preloader.classList.add("is-hidden");
+        document.body.classList.remove("is-loading");
+      }, 280);
+    }
+  }, 35);
+}
+
+/* ---------- HELPER: EXTRACT EMBED URL ---------- */
+function getEmbedUrl(media) {
+  if (!media || !media.id) return "";
+  const raw = media.id.trim();
+
+  if (media.type === "youtube") {
+    let videoId = raw;
+    const ytMatch = raw.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    );
+    if (ytMatch) videoId = ytMatch[1];
+    return `https://www.youtube.com/embed/${videoId}?rel=0`;
+  }
+
+  if (media.type === "drive") {
+    let fileId = raw;
+    const driveMatch = raw.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]+)/);
+    if (driveMatch) fileId = driveMatch[1];
+    return `https://drive.google.com/file/d/${fileId}/preview`;
+  }
+
+  return "";
+}
 
 /* ---------- 1. THEME TOGGLE (COKLAT SUSU LIGHT / DARK) ---------- */
 function initTheme() {
@@ -70,16 +158,19 @@ function initTheme() {
 
   applyTheme(initialTheme);
 
-  toggleBtn.addEventListener("click", () => {
-    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(nextTheme);
-  });
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+    });
+  }
 }
 
 /* ---------- 2. MOBILE NAVIGATION ---------- */
 function initMobileNav() {
   const mobileBtn = document.getElementById("mobileToggle");
   const navLinks = document.getElementById("navLinks");
+  if (!mobileBtn || !navLinks) return;
 
   const closeMenu = () => {
     mobileBtn.classList.remove("open");
@@ -218,6 +309,7 @@ function initProjects() {
   const grid = document.getElementById("projectGrid");
   const countLabel = document.getElementById("projectCount");
   const filterButtons = document.querySelectorAll(".filter");
+  if (!grid || !countLabel) return;
 
   const renderProjects = (category) => {
     const filtered = category === "Semua"
@@ -233,6 +325,7 @@ function initProjects() {
       card.style.animationDelay = `${idx * 0.08}s`;
 
       const techTags = project.tech.map((t) => `<span>${t}</span>`).join("");
+      const actionText = project.media ? "Putar karya" : "Lihat catatan";
 
       card.innerHTML = `
         <div class="project-visual">
@@ -246,7 +339,7 @@ function initProjects() {
           <p>${project.desc}</p>
           <div class="tech-list">${techTags}</div>
           <button class="text-link" type="button">
-            Lihat catatan <span>↗</span>
+            ${actionText} <span>↗</span>
           </button>
         </div>
       `;
@@ -277,12 +370,18 @@ function initModal() {
   const modalIcon = document.getElementById("modalIcon");
   const modalKicker = document.getElementById("modalKicker");
   const modalTitle = document.getElementById("modalTitle");
+  const modalPlayer = document.getElementById("modalPlayer");
   const modalNote = document.getElementById("modalNote");
   const modalTech = document.getElementById("modalTech");
+  if (!backdrop || !closeBtn) return;
 
   const closeModal = () => {
     backdrop.classList.remove("open");
     backdrop.setAttribute("aria-hidden", "true");
+    if (modalPlayer) {
+      modalPlayer.innerHTML = "";
+      modalPlayer.hidden = true;
+    }
   };
 
   openProjectModal = (project) => {
@@ -291,6 +390,23 @@ function initModal() {
     modalTitle.textContent = project.title;
     modalNote.textContent = project.note;
     modalTech.innerHTML = project.tech.map((t) => `<span>${t}</span>`).join("");
+
+    const embedUrl = getEmbedUrl(project.media);
+    if (modalPlayer && embedUrl) {
+      modalPlayer.innerHTML = `
+        <iframe
+          src="${embedUrl}"
+          title="${project.title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      `;
+      modalPlayer.hidden = false;
+    } else if (modalPlayer) {
+      modalPlayer.innerHTML = "";
+      modalPlayer.hidden = true;
+    }
 
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden", "false");
