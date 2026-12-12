@@ -115,12 +115,14 @@ p {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
-  height: 3px;
+  height: 3.5px;
   background: var(--accent-grad);
   transform-origin: left center;
   transform: scaleX(0);
-  z-index: 100;
+  z-index: 200;
+  pointer-events: none;
   transition: transform 0.08s linear;
 }
 
@@ -1849,4 +1851,113 @@ body.is-loading {
   border-radius: 999px;
   background: var(--accent-grad);
   transition: width 0.2s ease-out;
+}
+
+/* =========================================
+   FALLING LEAVES AMBIENT LAYER
+========================================= */
+
+#fallingLeavesCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.4s ease;
+}
+
+:root[data-theme="dark"] #fallingLeavesCanvas {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fallingLeavesCanvas {
+    display: none;
+  }
+}
+
+/* =========================================
+   PRELOADER ZOOM-OUT EXIT & THEME RIPPLE
+========================================= */
+
+.preloader.is-zooming {
+  transform: scale(1.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader.is-zooming .preloader-content {
+  transform: scale(1.12);
+  opacity: 0;
+}
+
+/* View Transition API — Menyebar dari titik klik tombol tema */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: themeSpreadCircle 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes themeSpreadCircle {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+/* Fallback overlay jika browser tidak mendukung View Transitions */
+.theme-spread-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: var(--bg);
+  clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  animation: themeSpreadCircle 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader.is-zooming,
+  .preloader.is-zooming .preloader-content,
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .theme-spread-fallback {
+    animation: none !important;
+    transition: opacity 0.2s ease !important;
+    clip-path: none !important;
+  }
+}
+
+/* =========================================
+   CERTIFICATE IMAGE IN MODAL
+========================================= */
+
+.modal-cert {
+  display: block;
+  width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+  margin: 14px 0 18px;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+}
+
+.modal-cert[hidden] {
+  display: none;
 }

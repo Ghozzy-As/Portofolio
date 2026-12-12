@@ -14,37 +14,37 @@
 </head>
 <body>
 
-    <!-- Preloader / Loading Screen -->
-    <div class="preloader" id="preloader" aria-label="Memuat halaman" role="status">
-      <div class="preloader-ambient" aria-hidden="true"></div>
+  <!-- Preloader / Loading Screen -->
+  <div class="preloader" id="preloader" aria-label="Memuat halaman" role="status">
+    <div class="preloader-ambient" aria-hidden="true"></div>
 
-      <div class="preloader-content">
-        <div class="loader-logo-stage">
-          <span class="loader-ring ring-outer" aria-hidden="true"></span>
-          <span class="loader-ring ring-inner" aria-hidden="true"></span>
-          <div class="loader-logo-box">
-            <img
-              src="images/logo.png"
-              alt="Logo Ghozy Aslam"
-              class="loader-logo-img"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            />
-            <span class="loader-logo-fallback" style="display: none;">G</span>
-            <span class="loader-shimmer" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <div class="loader-brand">Ghozy<span>.</span></div>
-        <div class="loader-status">
-          <span class="loader-text">MENYIAPKAN RUANG BELAJAR</span>
-          <span class="loader-percent" id="loaderPercent">0%</span>
-        </div>
-        <div class="loader-track" aria-hidden="true">
-          <div class="loader-fill" id="loaderFill"></div>
+    <div class="preloader-content">
+      <div class="loader-logo-stage">
+        <span class="loader-ring ring-outer" aria-hidden="true"></span>
+        <span class="loader-ring ring-inner" aria-hidden="true"></span>
+        <div class="loader-logo-box">
+          <img
+            id="loaderLogoImg"
+            src="images/logo.png"
+            alt="Logo Ghozy Aslam"
+            class="loader-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="loader-logo-fallback" style="display: none;">G</span>
+          <span class="loader-shimmer" aria-hidden="true"></span>
         </div>
       </div>
-    </div>
 
+      <div class="loader-brand">Ghozy<span>.</span></div>
+      <div class="loader-status">
+        <span class="loader-text">MENYIAPKAN RUANG BELAJAR</span>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -54,6 +54,7 @@
     <div class="ambient ambient-one"></div>
     <div class="ambient ambient-two"></div>
     <div class="ambient ambient-three"></div>
+    <canvas id="fallingLeavesCanvas"></canvas>
   </div>
 
   <!-- Navbar -->
@@ -223,50 +224,49 @@
       </div>
     </section>
 
-      <!-- About Me Split Section -->
-      <section class="section about-me-section" id="about-me">
-        <div class="section-heading reveal">
-          <div>
-            <div class="kicker">ABOUT ME</div>
-            <h2>Tentang <span class="gradient-text">Saya.</span></h2>
+    <!-- About Me Split Section -->
+    <section class="section about-me-section" id="about-me">
+      <div class="section-heading reveal">
+        <div>
+          <div class="kicker">ABOUT ME</div>
+          <h2>Tentang <span class="gradient-text">Saya.</span></h2>
+        </div>
+        <p>Sedikit cerita tentang siapa saya, apa yang sedang saya pelajari, dan bagaimana saya bertumbuh.</p>
+      </div>
+
+      <div class="about-me-split reveal">
+        <div class="about-me-photo-box">
+          <div class="about-me-photo-frame">
+            <img
+              src="images/ghozy.png"
+              alt="Foto Ghozy Aslam"
+              class="about-me-photo"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2228%22 fill=%22%23b68255%22/><circle cx=%2260%22 cy=%2246%22 r=%2220%22 fill=%22%23fffaf3%22/><path d=%22M24 106c4-22 20-32 36-32s32 10 36 32%22 fill=%22%23fffaf3%22/></svg>';"
+            />
           </div>
-          <p>Sedikit cerita tentang siapa saya, apa yang sedang saya pelajari, dan bagaimana saya bertumbuh.</p>
+          <span class="about-me-caption">Ghozy Aslam • Student</span>
         </div>
 
-        <div class="about-me-split reveal">
-          <div class="about-me-photo-box">
-            <div class="about-me-photo-frame">
-              <img
-                src="images/ghozy.png"
-                alt="Foto Ghozy Aslam"
-                class="about-me-photo"
-                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2228%22 fill=%22%23b68255%22/><circle cx=%2260%22 cy=%2246%22 r=%2220%22 fill=%22%23fffaf3%22/><path d=%22M24 106c4-22 20-32 36-32s32 10 36 32%22 fill=%22%23fffaf3%22/></svg>';"
-              />
-            </div>
-            <span class="about-me-caption">Ghozy Aslam • Student</span>
-          </div>
-
-          <div class="about-me-text-box">
-            <div class="kicker">WHO I AM</div>
-            <h3>Siswa yang suka mencoba, belajar, dan menyusun ide.</h3>
-            <p>
-              Halo! Saya Ghozy Aslam. Saya masih terus belajar memahami cara kerja web, logika pemrograman,
-              serta tampilan antarmuka yang nyaman dilihat. Bagi saya, setiap projek kecil adalah ruang aman
-              untuk bereksperimen dan belajar dari prosesnya.
-            </p>
-            <p>
-              Di luar jam belajar, saya senang mengeksplorasi hal-hal baru, merapikan detail tampilan,
-              dan mencatat perkembangan kecil supaya langkah berikutnya bisa lebih baik.
-            </p>
-            <div class="about-me-tags">
-              <span>Curious Learner</span>
-              <span>Web &amp; Code</span>
-              <span>Keep Growing</span>
-            </div>
+        <div class="about-me-text-box">
+          <div class="kicker">WHO I AM</div>
+          <h3>Siswa yang suka mencoba, belajar, dan menyusun ide.</h3>
+          <p>
+            Halo! Saya Ghozy Aslam. Saya masih terus belajar memahami cara kerja web, logika pemrograman,
+            serta tampilan antarmuka yang nyaman dilihat. Bagi saya, setiap projek kecil adalah ruang aman
+            untuk bereksperimen dan belajar dari prosesnya.
+          </p>
+          <p>
+            Di luar jam belajar, saya senang mengeksplorasi hal-hal baru, merapikan detail tampilan,
+            dan mencatat perkembangan kecil supaya langkah berikutnya bisa lebih baik.
+          </p>
+          <div class="about-me-tags">
+            <span>Curious Learner</span>
+            <span>Web &amp; Code</span>
+            <span>Keep Growing</span>
           </div>
         </div>
-      </section>
-
+      </div>
+    </section>
 
     <!-- Skills Section -->
     <section class="section" id="skills">
@@ -368,7 +368,7 @@
         <div class="filters" role="group" aria-label="Filter kategori projek">
           <button class="filter active" data-filter="Semua">Semua</button>
           <button class="filter" data-filter="Web">Web</button>
-          <button class="filter" data-filter="Python">Python</button>
+          <button class="filter" data-filter="Mahir.dev">Mahir.dev</button>
           <button class="filter" data-filter="Bahasa Inggris">Bahasa Inggris</button>
         </div>
       </div>
@@ -410,6 +410,7 @@
       <div class="modal-icon" id="modalIcon"></div>
       <div class="kicker" id="modalKicker"></div>
       <h2 id="modalTitle"></h2>
+      <img class="modal-cert" id="modalCert" alt="" hidden />
       <div class="modal-player" id="modalPlayer" hidden></div>
       <p id="modalNote"></p>
       <div class="modal-tech" id="modalTech"></div>
